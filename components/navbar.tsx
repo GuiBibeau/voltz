@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 // import Wallet from "./wallet";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import WalletDialogue from "./wallet-dialog/wallet-dialog";
 
 const navigationItems = [
   {
@@ -51,12 +52,12 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center space-x-4">
           <ThemeToggle />
-          {/* <Wallet /> */}
+          <WalletDialogue />
         </div>
 
         <div className="md:hidden flex items-center space-x-2">
           <ThemeToggle />
-          {/* <Wallet /> */}
+          <WalletDialogue />
           <Button
             variant="ghost"
             size="icon"
