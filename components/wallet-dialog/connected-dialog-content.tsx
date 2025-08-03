@@ -1,8 +1,13 @@
 import { DialogTitle, DialogDescription } from "@radix-ui/react-dialog";
 import { Button } from "../ui/button";
 import { DialogHeader } from "../ui/dialog";
+import { useWallet } from "@hermis/solana-headless-react";
 
 export const ConnectedDialogContent = () => {
+  const { disconnect, wallet } = useWallet();
+
+  const publicKey = wallet?.adapter.publicKey?.toString();
+
   return (
     <>
       <DialogHeader>
@@ -18,19 +23,17 @@ export const ConnectedDialogContent = () => {
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Wallet:</span>
-              <span>Phantom</span>
+              <span>{wallet?.adapter.name}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Status:</span>
               <span className="text-green-600 font-medium dark:text-green-400">
-                Connected
+                {wallet?.adapter.connected ? "Connected" : "Approving"}
               </span>
             </div>
             <div className="flex justify-between items-start">
               <span className="text-muted-foreground">Address:</span>
-              <span className="font-mono text-xs">
-                7xKXtg2CW87d97TX...8zFyRA
-              </span>
+              <span className="font-mono text-xs">{publicKey}</span>
             </div>
           </div>
         </div>
@@ -94,7 +97,7 @@ export const ConnectedDialogContent = () => {
             View on Explorer
           </Button>
         </div>
-        <Button variant="destructive" className="w-full">
+        <Button onClick={disconnect} variant="destructive" className="w-full">
           Disconnect Wallet
         </Button>
       </div>

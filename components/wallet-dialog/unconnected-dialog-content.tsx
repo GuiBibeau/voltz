@@ -1,8 +1,40 @@
 import { DialogTitle, DialogDescription } from "@radix-ui/react-dialog";
 import { Button } from "../ui/button";
 import { DialogHeader } from "../ui/dialog";
+import {
+  useWallet,
+  useWalletAdapter,
+  WalletReadyState,
+} from "@hermis/solana-headless-react";
+import {
+  PhantomWalletName,
+  SolflareWalletName,
+} from "@solana/wallet-adapter-wallets";
 
 export const UnconnectedDialogContent = () => {
+  const { select, connect } = useWallet();
+  const solflareAdapter = useWalletAdapter(SolflareWalletName);
+  const phantomAdapter = useWalletAdapter(PhantomWalletName);
+
+  const isSolflareInstalled =
+    solflareAdapter?.readyState === WalletReadyState.Installed;
+  const isPhantomInstalled =
+    phantomAdapter?.readyState === WalletReadyState.Installed;
+
+  const handleConnectSolflare = async () => {
+    try {
+      select(SolflareWalletName);
+      await connect();
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  const handleConnectPhantom = () => {
+    select(PhantomWalletName);
+    connect();
+  };
+
   return (
     <>
       <DialogHeader>
@@ -19,10 +51,16 @@ export const UnconnectedDialogContent = () => {
               <div>
                 <h3 className="font-semibold">Phantom</h3>
                 <p className="text-sm text-muted-foreground">
-                  Popular Solana wallet
+                  {isPhantomInstalled ? "Detected" : "Not installed"}
                 </p>
               </div>
-              <Button className="ml-4">Connect Phantom</Button>
+              <Button
+                disabled={!isPhantomInstalled}
+                className="ml-4"
+                onClick={handleConnectPhantom}
+              >
+                Connect Phantom
+              </Button>
             </div>
           </div>
 
@@ -30,9 +68,15 @@ export const UnconnectedDialogContent = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-semibold">Solflare</h3>
-                <p className="text-sm text-muted-foreground">Not installed</p>
+                <p className="text-sm text-muted-foreground">
+                  {isSolflareInstalled ? "Detected" : "Not installed"}
+                </p>
               </div>
-              <Button disabled className="ml-4">
+              <Button
+                disabled={!isSolflareInstalled}
+                className="ml-4"
+                onClick={handleConnectSolflare}
+              >
                 Connect Solflare
               </Button>
             </div>
